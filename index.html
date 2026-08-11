@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>BJOLI AI — Free AI Poems, Stories & Video Scripts</title>
+
+<meta name="description"
+content="BJOLI AI is a creative AI studio for writing poems, stories, ideas and complete video scripts from simple prompts.">
+
+<meta name="keywords"
+content="AI poem generator, AI story generator, AI writing, AI video script generator, free AI tools, BJOLI AI">
+
+<meta name="author" content="BJOLI">
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:title"
+content="BJOLI AI — Create Anything With AI">
+
+<meta property="og:description"
+content="Create poems, stories, ideas and video scripts with BJOLI AI.">
+
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#070910;
+color:white;
+line-height:1.6;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:16px 6%;
+
+background:rgba(7,9,16,.90);
+backdrop-filter:blur(15px);
+
+border-bottom:1px solid #222839;
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.logo span{
+color:#7c5cff;
+}
+
+.creator{
+font-size:13px;
+color:#9aa3b5;
+}
+
+.hero{
+text-align:center;
+padding:90px 20px 70px;
+
+background:
+radial-gradient(circle at 50% 0%,
+#38216e 0,
+#111326 28%,
+#070910 65%);
+}
+
+.badge{
+display:inline-block;
+
+padding:7px 13px;
+
+border:1px solid #393f58;
+border-radius:50px;
+
+font-size:13px;
+color:#b9b2ff;
+
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:clamp(45px,9vw,90px);
+line-height:1.0;
+margin-bottom:25px;
+}
+
+.gradient{
+background:linear-gradient(
+90deg,
+#8b6cff,
+#00d4ff,
+#ff4ecd
+);
+
+-webkit-background-clip:text;
+background-clip:text;
+
+color:transparent;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+
+font-size:18px;
+
+color:#aeb6c8;
+}
+
+.btn{
+border:0;
+border-radius:12px;
+
+padding:14px 20px;
+
+font-weight:bold;
+font-size:15px;
+
+cursor:pointer;
+
+margin-top:20px;
+
+transition:.2s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+.primary{
+background:#7c5cff;
+color:white;
+}
+
+.secondary{
+background:#202637;
+color:white;
+}
+
+.container{
+width:90%;
+max-width:1150px;
+
+margin:auto;
+}
+
+.features{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(240px,1fr));
+
+gap:20px;
+
+margin:40px auto 70px;
+}
+
+.card{
+
+background:#10141f;
+
+border:1px solid #272e40;
+
+border-radius:20px;
+
+padding:27px;
+
+transition:.2s;
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+border-color:#7c5cff;
+}
+
+.icon{
+font-size:36px;
+margin-bottom:12px;
+}
+
+.card h2{
+margin-bottom:8px;
+}
+
+.card p{
+color:#929caf;
+}
+
+.generator{
+
+background:#0e131d;
+
+border:1px solid #282f42;
+
+border-radius:25px;
+
+padding:30px;
+
+margin-bottom:70px;
+}
+
+.generator h2{
+font-size:28px;
+}
+
+.small{
+color:#9099ab;
+font-size:14px;
+margin-top:6px;
+}
+
+select,
+textarea{
+
+width:100%;
+
+background:#080c13;
+
+border:1px solid #343c50;
+
+color:white;
+
+border-radius:13px;
+
+padding:15px;
+
+margin-top:18px;
+
+font-size:16px;
+
+outline:none;
+}
+
+textarea{
+min-height:170px;
+resize:vertical;
+}
+
+select:focus,
+textarea:focus{
+border-color:#7c5cff;
+}
+
+.output{
+
+display:none;
+
+margin-top:25px;
+
+background:#080c13;
+
+border:1px solid #343c50;
+
+border-radius:15px;
+
+padding:22px;
+
+white-space:pre-wrap;
+
+line-height:1.8;
+
+color:#e2e7f2;
+
+overflow-wrap:anywhere;
+}
+
+.status{
+
+margin-top:15px;
+
+font-size:14px;
+
+color:#aeb7c8;
+}
+
+.share{
+
+margin:25px 0;
+
+padding:20px;
+
+background:#121827;
+
+border-radius:17px;
+
+border:1px solid #293148;
+
+text-align:center;
+}
+
+.share p{
+color:#a0a8ba;
+font-size:14px;
+}
+
+.share input{
+
+width:100%;
+
+margin-top:12px;
+
+padding:12px;
+
+background:#080c13;
+
+border:1px solid #30394a;
+
+color:white;
+
+border-radius:10px;
+}
+
+.pricing{
+
+text-align:center;
+
+margin-bottom:80px;
+}
+
+.pricing h2{
+
+font-size:40px;
+
+margin-bottom:8px;
+}
+
+.pricing-subtitle{
+color:#929bad;
+}
+
+.prices{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+}
+
+.price{
+
+background:#101520;
+
+border:1px solid #272f42;
+
+border-radius:20px;
+
+padding:30px;
+}
+
+.featured{
+border:2px solid #7c5cff;
+}
+
+.amount{
+
+font-size:40px;
+
+font-weight:900;
+
+margin:15px 0;
+}
+
+.price p{
+color:#9ca5b7;
+}
+
+.payment{
+
+max-width:650px;
+
+margin:30px auto;
+
+padding:25px;
+
+background:#121927;
+
+border:1px solid #343e55;
+
+border-radius:20px;
+}
+
+.esewa{
+
+font-size:25px;
+
+font-weight:bold;
+
+color:#42d483;
+
+margin:10px 0;
+}
+
+.info{
+
+padding:45px 20px;
+
+border-top:1px solid #222839;
+
+text-align:center;
+}
+
+.info p{
+
+max-width:750px;
+
+margin:10px auto;
+
+color:#929bad;
+}
+
+footer{
+
+padding:30px 20px;
+
+text-align:center;
+
+border-top:1px solid #222839;
+
+color:#697386;
+
+font-size:13px;
+}
+
+.hidden{
+display:none;
+}
+
+@media(max-width:600px){
+
+header{
+padding:14px 5%;
+}
+
+.creator{
+display:none;
+}
+
+.hero{
+padding-top:60px;
+}
+
+.generator{
+padding:20px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+B<span>JOLI</span> AI
+</div>
+
+<div class="creator">
+Created by BJOLI • Creator Code: BJOLI
+</div>
+
+</header>
+
+
+<section class="hero">
+
+<div class="badge">
+✨ AI CREATIVE STUDIO
+</div>
+
+<h1>
+Create
+<span class="gradient">Anything.</span>
+</h1>
+
+<p>
+Write poems, create stories, develop ideas and build
+complete video scripts from one simple prompt.
+</p>
+
+<button
+class="btn primary"
+onclick="goToCreator()">
+
+Start Creating →
+
+</button>
+
+</section>
+
+
+<div class="container">
+
+
+<section class="features">
+
+<div class="card">
+
+<div class="icon">✍️</div>
+
+<h2>AI Poems</h2>
+
+<p>
+Create emotional, romantic, motivational,
+funny and creative poems.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📖</div>
+
+<h2>AI Stories</h2>
+
+<p>
+Generate stories, adventures, romance,
+fantasy, mystery and more.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🎬</div>
+
+<h2>AI Video Studio</h2>
+
+<p>
+Turn your idea into scenes, narration,
+visual prompts, captions and music ideas.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">💡</div>
+
+<h2>Idea Builder</h2>
+
+<p>
+Turn a simple thought into a complete
+creative project.
+</p>
+
+</div>
+
+</section>
+
+
+
+<section
+class="generator"
+id="creator">
+
+<h2>🤖 BJOLI AI Creator</h2>
+
+<p class="small">
+Free users can start creating immediately.
+</p>
+
+
+<select id="type">
+
+<option value="poem">
+✍️ AI Poem
+</option>
+
+<option value="story">
+📖 AI Story
+</option>
+
+<option value="video">
+🎬 AI Video Script
+</option>
+
+<option value="idea">
+💡 AI Idea Builder
+</option>
+
+</select>
+
+
+<textarea
+id="prompt"
+maxlength="6000"
+placeholder="Example: Write an emotional poem about walking alone through the mountains of Nepal..."></textarea>
+
+
+<button
+class="btn primary"
+id="generateButton"
+onclick="generate()">
+
+✨ Generate with BJOLI AI
+
+</button>
+
+
+<button
+class="btn secondary"
+onclick="clearCreator()">
+
+Clear
+
+</button>
+
+
+<div
+class="status"
+id="status">
+</div>
+
+
+<div
+class="output"
+id="output">
+</div>
+
+
+<div class="share">
+
+<strong>🚀 Invite a friend to BJOLI AI</strong>
+
+<p>
+Share your personal referral link.
+</p>
+
+<input
+id="referral"
+readonly>
+
+<button
+class="btn secondary"
+onclick="copyReferral()">
+
+Copy Referral Link
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<section class="pricing">
+
+<h2>Premium</h2>
+
+<p class="pricing-subtitle">
+Keep the prices simple and affordable.
+</p>
+
+
+<div class="prices">
+
+
+<div class="price">
+
+<h3>Starter</h3>
+
+<div class="amount">
+Rs.49
+</div>
+
+<p>
+Extra generations<br>
+Premium writing modes<br>
+Priority access
+</p>
+
+<button
+class="btn primary"
+onclick="payment(49)">
+
+Upgrade
+
+</button>
+
+</div>
+
+
+
+<div class="price featured">
+
+<h3>Creator</h3>
+
+<div class="amount">
+Rs.99
+</div>
+
+<p>
+Higher generation limits<br>
+Advanced writing modes<br>
+Video tools
+</p>
+
+<button
+class="btn primary"
+onclick="payment(99)">
+
+Upgrade
+
+</button>
+
+</div>
+
+
+
+<div class="price">
+
+<h3>Pro</h3>
+
+<div class="amount">
+Rs.199
+</div>
+
+<p>
+Maximum limits<br>
+All creative tools<br>
+Creator features
+</p>
+
+<button
+class="btn primary"
+onclick="payment(199)">
+
+Upgrade
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div class="payment">
+
+<h3>
+💳 eSewa Premium
+</h3>
+
+<div class="esewa">
+9763598848
+</div>
+
+<p class="small">
+
+Creator Code:
+<strong>BJOLI</strong>
+
+<br><br>
+
+After payment, save your transaction ID
+and contact the BJOLI AI administrator.
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+
+
+<section class="info">
+
+<h2>
+Why BJOLI AI?
+</h2>
+
+<p>
+A simple creative AI platform where anyone can
+turn an idea into words, stories and video concepts.
+</p>
+
+<p>
+Built independently by BJOLI.
+</p>
+
+</section>
+
+
+
+<footer>
+
+© 2026 BJOLI AI
+
+<br>
+
+Creator Code: BJOLI
+
+</footer>
+
+
+
+<script>
+
+const referralInput =
+document.getElementById("referral");
+
+const params =
+new URLSearchParams(window.location.search);
+
+let ref =
+params.get("ref");
+
+if(!ref){
+
+ref =
+"BJOLI" +
+Math.random()
+.toString(36)
+.substring(2,8)
+.toUpperCase();
+
+}
+
+referralInput.value =
+window.location.origin +
+"?ref=" +
+ref;
+
+
+
+function goToCreator(){
+
+document
+.getElementById("creator")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+
+async function generate(){
+
+const prompt =
+document
+.getElementById("prompt")
+.value
+.trim();
+
+const type =
+document
+.getElementById("type")
+.value;
+
+const output =
+document
+.getElementById("output");
+
+const status =
+document
+.getElementById("status");
+
+const button =
+document
+.getElementById("generateButton");
+
+
+if(!prompt){
+
+alert(
+"Please enter a prompt first."
+);
+
+return;
+
+}
+
+
+button.disabled=true;
+
+button.style.opacity=".6";
+
+status.textContent =
+"🤖 BJOLI AI is creating...";
+
+output.style.display="none";
+
+
+try{
+
+const response =
+await fetch(
+"/api/generate",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:JSON.stringify({
+
+type:type,
+
+prompt:prompt,
+
+referral:ref
+
+})
+
+});
+
+
+const data =
+await response.json();
+
+
+if(!response.ok){
+
+throw new Error(
+data.error ||
+"Generation failed."
+);
+
+}
+
+
+output.textContent =
+data.text;
+
+output.style.display =
+"block";
+
+status.textContent =
+"✓ Created with BJOLI AI";
+
+
+}
+
+catch(error){
+
+output.textContent =
+"⚠️ " +
+error.message;
+
+output.style.display =
+"block";
+
+status.textContent =
+"";
+
+}
+
+finally{
+
+button.disabled=false;
+
+button.style.opacity="1";
+
+}
+
+}
+
+
+
+function clearCreator(){
+
+document
+.getElementById("prompt")
+.value="";
+
+document
+.getElementById("output")
+.style.display="none";
+
+document
+.getElementById("status")
+.textContent="";
+
+}
+
+
+
+function copyReferral(){
+
+navigator.clipboard
+.writeText(
+referralInput.value
+);
+
+alert(
+"Referral link copied!"
+);
+
+}
+
+
+
+function payment(amount){
+
+alert(
+
+"BJOLI AI Premium\n\n" +
+
+"Plan: Rs." +
+amount +
+
+"\n\n" +
+
+"eSewa: 9763598848" +
+
+"\n\n" +
+
+"Creator Code: BJOLI" +
+
+"\n\n" +
+
+"After payment, keep your transaction ID."
+
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
